@@ -7,7 +7,7 @@
 # bytes. Dependabot (.github/dependabot.yml) proposes digest updates.
 
 # ---------- Stage 1: builder ----------
-FROM python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60 AS builder
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS builder
 
 WORKDIR /build
 
@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
 
 
 # ---------- Stage 2: runtime ----------
-FROM python:3.11-slim@sha256:673719e071ecf27434fd2635bbd8d00f49f4fdd81f243143438a42ced8bedf60 AS runtime
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
 
 # Don't write .pyc files; send logs straight to Docker.
 ENV PYTHONDONTWRITEBYTECODE=1 \
